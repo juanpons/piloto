@@ -82,6 +82,8 @@ browser cannot send.
 
 - **Ask** a question or share an idea in [Discussions](https://github.com/juanpons/piloto/discussions).
 - **Report** a bug with an issue: what you did and what piloto did.
+- **Report a security problem** [privately](https://github.com/juanpons/piloto/security/advisories/new), not
+  in an issue.
 
 ## Credits
 
