@@ -78,6 +78,11 @@ browser cannot send.
 `tools/artwork.py` draws the images. The manifest and the skill drome installs are in
 [`src/piloto/drome/`](src/piloto/drome/).
 
+## Community
+
+- **Ask** a question or share an idea in [Discussions](https://github.com/juanpons/piloto/discussions).
+- **Report** a bug with an issue: what you did and what piloto did.
+
 ## Credits
 
 piloto is not affiliated with Parrot. Its protocol was written from Parrot's published ARSDK sources;
