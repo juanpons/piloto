@@ -1,0 +1,34 @@
+apiVersion: drome/v0
+kind: Tool
+metadata: { name: piloto }
+spec:
+  calls:
+    status: { class: reads }
+    look: { class: reads }
+    # stop reads, so that it never waits for an approval: it can only make the drone stand still.
+    stop: { class: reads }
+    drive:
+      class: acts
+      riskClass: move-robot
+      idempotencyKey: supported
+      compensation: { reason: "The drone has moved; driving back does not undo what it touched on its way." }
+    turn:
+      class: acts
+      riskClass: move-robot
+      idempotencyKey: supported
+      compensation: { reason: "The drone has turned; a turn back is another move." }
+    jump:
+      class: acts
+      riskClass: move-robot
+      idempotencyKey: supported
+      compensation: { reason: "A jump cannot be taken back." }
+    posture:
+      class: acts
+      riskClass: move-robot
+      idempotencyKey: supported
+      compensation: { reason: "The drone has moved into the posture; another posture is another move." }
+    animate:
+      class: acts
+      riskClass: move-robot
+      idempotencyKey: supported
+      compensation: { reason: "The drone has moved; an animation cannot be taken back." }

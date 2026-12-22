@@ -1,0 +1,23 @@
+[project]
+name = "piloto"
+version = "0.2.0"
+description = "Pilots a Parrot Jumping Sumo, as an MCP server made for drome"
+requires-python = ">=3.12"
+# mcp is pinned exactly: serve.py adjusts one error of that version (names_both_revisions).
+dependencies = ["mcp==2.3.0", "starlette>=1.10,<2", "uvicorn>=0.54,<1"]
+
+[project.optional-dependencies]
+test = ["pytest", "pytest-xdist", "httpx"]
+
+[project.scripts]
+piloto = "piloto.serve:main"
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+piloto = ["sim.jpg", "drome/*.yaml", "drome/skills/*/*.md"]
