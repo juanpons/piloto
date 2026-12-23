@@ -20,9 +20,13 @@ tried on a real drone.
 On a computer with two network connections, one of them Wi-Fi for the drone, and Python 3.12 or later:
 
 ```powershell
+git clone https://github.com/juanpons/piloto.git
+cd piloto
 uv venv .venv
-uv pip install --python .venv\Scripts\python.exe -e ".[test]"
+uv pip install --python .venv\Scripts\python.exe .
 ```
+
+The last `.` is this folder: it installs piloto from the code just fetched. Run the rest from here too.
 
 ## Quick start
 
@@ -73,6 +77,12 @@ is not served to other computers: on another address than 127.0.0.1, `piloto ser
 browser cannot send.
 
 ## Development
+
+To change piloto, install it so that it runs from this folder's code (`-e`), with what its tests need (`[test]`):
+
+```powershell
+uv pip install --python .venv\Scripts\python.exe -e ".[test]"
+```
 
 `.venv\Scripts\python -m pytest -n auto tests` runs the tests.
 `tools/artwork.py` draws the images. The manifest and the skill drome installs are in
